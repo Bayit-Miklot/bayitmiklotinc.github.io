@@ -13,6 +13,23 @@
   gtag('js', new Date());
   gtag('config', 'AW-18250880976');
 </script>
+<!-- Conversion tracking: fires the Purchase conversion when a donate link is clicked -->
+<script>
+  function gtag_report_conversion(url) {
+    var callback = function () {
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion', {
+        'send_to': 'AW-18250880976/fNULCPuDg8QdENCv2f5D',
+        'transaction_id': '',
+        'event_callback': callback,
+        'event_timeout': 2000
+    });
+    return false;
+  }
+</script>
 <style>
   :root{
     --teal:#309C8E; --accent:#00A994; --navy:#2F4B60; --slate:#284653;
@@ -125,6 +142,15 @@
   <div>Making Connections. Saving Lives.</div>
   <div>5934 Harvest Hill Rd, Dallas, TX 75230 &middot; <a href="https://bayitmiklot.com">bayitmiklot.com</a></div>
 </footer>
+
+<script>
+  document.querySelectorAll('a[href*="zeffy.com"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      gtag_report_conversion(link.href);
+    });
+  });
+</script>
 
 </body>
 </html>
